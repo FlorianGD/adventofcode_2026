@@ -12,6 +12,14 @@ pub fn parse_input(input: &str) -> Input {
     counter
 }
 
+pub fn parse_input_itertools(input: &str) -> Input {
+    use itertools::Itertools;
+    input
+        .lines()
+        .map(|l| l.parse().unwrap())
+        .counts_with_hasher(rustc_hash::FxBuildHasher)
+}
+
 pub fn part1(counter: Input) -> usize {
     counter
         .iter()

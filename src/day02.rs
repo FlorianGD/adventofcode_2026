@@ -1,4 +1,4 @@
-use rustc_hash::FxHashMap as HashMap;
+use rustc_hash::{FxBuildHasher, FxHashMap as HashMap};
 use std::sync::LazyLock;
 
 type Input = Vec<usize>;
@@ -30,6 +30,21 @@ pub fn part2(mut input: Input) -> usize {
     part1(input)
 }
 
+pub fn part2_itertools(input: Input) -> usize {
+    use itertools::Itertools;
+    let counts: HashMap<&usize, usize> = input.iter().counts_with_hasher(FxBuildHasher);
+    let mut result = 0;
+    let mut prev_pos = 6;
+    for i in (1..=6).rev() {
+        if let Some(num_cycles) = counts.get(&i) {
+            result += 6 + i - prev_pos;
+            result += (num_cycles - 1) * 6;
+            prev_pos = i;
+        }
+    }
+    result
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -59,6 +74,18 @@ mod tests {
             ("roygbvroygbvroygbv", 103),
         ] {
             check!(part2(parse_input(input)) == result);
+        }
+    }
+
+    #[test]
+    fn test_part2_2() {
+        for (input, result) in [
+            ("rybryb", 32),
+            ("vrvbvg", 33),
+            ("groovyyoyo", 55),
+            ("roygbvroygbvroygbv", 103),
+        ] {
+            check!(part2_itertools(parse_input(input)) == result);
         }
     }
 }

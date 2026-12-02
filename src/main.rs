@@ -8,9 +8,12 @@ const AOC: Aoc = Aoc {
     year: 2026,
     solutions: &[
         solution! {1, parser!{ day01::parse_input }, solver!{ day01::part1 }},
+        solution! {1, parser!{ day01::parse_input_itertools }, solver!{ day01::part1 }},
         solution! {1, parser!{ day01::parse_input }, solver!{ day01::part2 }},
+        solution! {1, parser!{ day01::parse_input_itertools }, solver!{ day01::part2 }},
         solution! {2, parser!{ day02::parse_input }, solver!{ day02::part1 }},
         solution! {2, parser!{ day02::parse_input }, solver!{ day02::part2 }},
+        solution! {2, parser!{ day02::parse_input }, solver!{ day02::part2_itertools }},
     ],
 };
 
