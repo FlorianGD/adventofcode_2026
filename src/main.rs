@@ -1,4 +1,4 @@
-use adventofcode2026::{day01, day02};
+use adventofcode2026::{day01, day02, day03};
 
 use anyhow::Result;
 use aoc_next::{Aoc, aoc_main, parser, solution, solver};
@@ -14,6 +14,8 @@ const AOC: Aoc = Aoc {
         solution! {2, parser!{ day02::parse_input }, solver!{ day02::part1 }},
         solution! {2, parser!{ day02::parse_input }, solver!{ day02::part2 }},
         solution! {2, parser!{ day02::parse_input }, solver!{ day02::part2_itertools }},
+        solution! {3, parser!{ day03::parse_input }, solver!{ day03::part1 }},
+        solution! {3, parser!{ day03::parse_input }, solver!{ day03::part2 }},
     ],
 };
 
